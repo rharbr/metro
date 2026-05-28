@@ -1,0 +1,19 @@
+# =============================================================================
+# Apache Configuration
+# =============================================================================
+
+# Seguridad
+ServerSignature Off
+Options -Indexes
+
+# Proteger archivos sensibles
+<FilesMatch "\.(sql|md|log)$">
+    Require all denied
+</FilesMatch>
+
+# Cache de assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+</IfModule>

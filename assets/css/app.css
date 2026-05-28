@@ -1,0 +1,38 @@
+/* =============================================================================
+   Estilos del Sistema de Login
+   ============================================================================= */
+
+body {
+    min-height: 100vh;
+}
+
+/* Pequeña animación en alerta de error */
+#login-error {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ajuste input RUT */
+#rut {
+    letter-spacing: 0.5px;
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* Card hover */
+.card:hover .btn-tool {
+    opacity: 1;
+}
+.btn-tool {
+    opacity: 0.6;
+    transition: opacity 0.2s;
+}
