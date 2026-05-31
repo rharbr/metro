@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/helpers/session.php';
+require_once __DIR__ . '/helpers/logger.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -25,12 +26,14 @@ $password = $_POST['password'] ?? '';
 
 // --- Validar campos requeridos ---
 if ($rut === '' || $password === '') {
+    logError('validation', 'RUT o contraseña vacíos en login');
     echo json_encode(['ok' => false, 'msg' => 'RUT y contraseña son obligatorios.']);
     exit;
 }
 
 // --- Validar formato RUT en backend ---
 if (!validarRut($rut)) {
+    logError('validation', "RUT inválido en login: $rut");
     echo json_encode(['ok' => false, 'msg' => 'RUT inválido.']);
     exit;
 }
@@ -43,6 +46,7 @@ try {
     );
     $usuario = $stmt->fetch();
 } catch (PDOException $e) {
+    logError('pdo', $e->getMessage(), "SELECT usuarios rut=$rut");
     http_response_code(500);
     echo json_encode(['ok' => false, 'msg' => 'Error interno del servidor.']);
     exit;
@@ -50,18 +54,21 @@ try {
 
 // --- Verificar existencia ---
 if (!$usuario) {
+    logError('audit', "Login fallido: RUT no encontrado ($rut)");
     echo json_encode(['ok' => false, 'msg' => 'RUT o contraseña incorrectos.']);
     exit;
 }
 
 // --- Verificar estado activo ---
 if (!$usuario['activo']) {
+    logError('audit', "Login fallido: cuenta desactivada #{$usuario['id']}");
     echo json_encode(['ok' => false, 'msg' => 'Cuenta desactivada. Contacte al administrador.']);
     exit;
 }
 
 // --- Verificar contraseña ---
 if (!password_verify($password, $usuario['password_hash'])) {
+    logError('audit', "Login fallido: contraseña incorrecta #{$usuario['id']}");
     echo json_encode(['ok' => false, 'msg' => 'RUT o contraseña incorrectos.']);
     exit;
 }
@@ -81,6 +88,8 @@ Database::query(
     "UPDATE usuarios SET ultimo_login = NOW() WHERE id = :id",
     [':id' => $usuario['id']]
 );
+
+logError('audit', "Login exitoso: #{$usuario['id']} {$usuario['nombres']}");
 
 echo json_encode(['ok' => true, 'msg' => 'Inicio de sesión exitoso.', 'redirect' => 'dashboard.php']);
 exit;

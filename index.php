@@ -45,7 +45,7 @@ if (sesionActiva()) {
                         <!-- Mensaje de error (oculto por defecto) -->
                         <div id="login-error" class="alert alert-danger d-none"></div>
 
-                        <form id="login-form" autocomplete="off">
+                        <form id="login-form">
                             <div class="mb-3">
                                 <label for="rut" class="form-label">RUT</label>
                                 <div class="input-group">
@@ -71,6 +71,12 @@ if (sesionActiva()) {
                             <button type="submit" id="btn-login" class="btn btn-primary w-100">
                                 <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar
                             </button>
+
+                            <div class="text-center mt-3">
+                                <a href="#" id="link-cambiar-password" class="text-decoration-none small">
+                                    <i class="bi bi-key me-1"></i>Cambio de Contraseña
+                                </a>
+                            </div>
                         </form>
 
                     </div>
@@ -85,6 +91,70 @@ if (sesionActiva()) {
     </div>
 </div>
 
+<!-- Modal Cambio de Contraseña -->
+<div class="modal fade" id="modal-cambiar-password" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-key me-2"></i>Cambio de Contraseña
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="form-cambiar-password" autocomplete="off" novalidate>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="cp-rut" class="form-label">RUT <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                            <input type="text" id="cp-rut" name="rut" class="form-control"
+                                   placeholder="12.345.678-9" required maxlength="12">
+                        </div>
+                        <div id="cp-rut-feedback" class="invalid-feedback"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cp-password-actual" class="form-label">Contraseña Actual <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input type="password" id="cp-password-actual" name="password_actual"
+                                   class="form-control" placeholder="Ingrese su contraseña actual" required>
+                        </div>
+                    </div>
+                    <hr class="my-4">
+                    <div class="mb-3">
+                        <label for="cp-password-nueva" class="form-label">Nueva Contraseña <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input type="password" id="cp-password-nueva" name="password_nueva"
+                                   class="form-control" placeholder="Mín. 8 caracteres" required maxlength="100">
+                        </div>
+                        <div id="cp-nueva-feedback" class="invalid-feedback"></div>
+                        <small class="text-muted">
+                            Debe tener: mayúscula, minúscula, número y carácter especial.
+                        </small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cp-password-confirmar" class="form-label">Confirmar Nueva Contraseña <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                            <input type="password" id="cp-password-confirmar" name="password_confirmar"
+                                   class="form-control" placeholder="Repita la nueva contraseña" required maxlength="100">
+                        </div>
+                        <div id="cp-confirmar-feedback" class="invalid-feedback"></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" id="btn-cambiar-password">
+                        <i class="bi bi-check-lg me-1"></i>Cambiar Contraseña
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>

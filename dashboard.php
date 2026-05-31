@@ -25,7 +25,7 @@ try {
 }
 ?>
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="light">
+<html lang="es" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -90,6 +90,12 @@ try {
                         </a>
                     </li>
                     <li class="nav-header">SISTEMA</li>
+                    <li class="nav-item">
+                        <a href="usuarios/index.php" class="nav-link">
+                            <i class="nav-icon bi bi-people"></i>
+                            <p>Usuarios</p>
+                        </a>
+                    </li>
                     <li class="nav-item">
                         <a href="logout.php" class="nav-link">
                             <i class="nav-icon bi bi-box-arrow-right"></i>
